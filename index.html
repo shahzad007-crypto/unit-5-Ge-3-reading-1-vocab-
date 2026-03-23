@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE 3 - Unit 5 Vocabulary Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .correct-mark { color: #10b981; font-weight: bold; margin-left: 8px; }
+        .incorrect-mark { color: #ef4444; font-weight: bold; margin-left: 8px; }
+        .feedback { font-size: 0.875rem; color: #4b5563; margin-top: 4px; display: block; font-style: italic; }
+        .hidden { display: none; }
+        input[type="text"]:disabled { background-color: #f3f4f6; color: #1f2937; cursor: not-allowed; border-color: #d1d5db; }
+        select:disabled { background-color: #f3f4f6; color: #1f2937; cursor: not-allowed; border-color: #d1d5db; }
+        .missing-input { border-color: #ef4444 !important; background-color: #fef2f2; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen p-4 md:p-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+        
+        <!-- Header Section -->
+        <header class="bg-emerald-800 text-white p-6">
+            <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Preparatory Studies Center</h1>
+            <h2 class="text-lg opacity-90">General Foundation Program - GE 3</h2>
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm bg-emerald-700/50 p-4 rounded-lg">
+                <div><strong>Unit 5:</strong> The Travel Business</div>
+                <div><strong>Reading 1:</strong> The New Face of Tourism (Vocab)</div>
+                <div class="md:col-span-2 border-t border-emerald-600 mt-2 pt-2 grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <input type="text" id="studentName" placeholder="Name" class="p-1 rounded text-gray-800 outline-none focus:ring-2 focus:ring-yellow-400">
+                    <input type="text" id="studentGroup" placeholder="Group" class="p-1 rounded text-gray-800 outline-none focus:ring-2 focus:ring-yellow-400">
+                    <input type="date" class="p-1 rounded text-gray-800 outline-none focus:ring-2 focus:ring-yellow-400">
+                    <div id="scoreDisplay" class="font-bold text-yellow-300 text-right self-center uppercase">Score: -/20</div>
+                </div>
+            </div>
+        </header>
+
+        <form id="vocabForm" class="p-6 space-y-8">
+            
+            <!-- Section I: Matching -->
+            <section>
+                <h3 class="bg-emerald-100 p-2 font-bold text-emerald-800 border-l-4 border-emerald-800 mb-4">I. Vocabulary Matching</h3>
+                <p class="text-sm text-gray-600 mb-4 italic">Match each vocabulary in column A with the corresponding meaning in column B. Choose the correct letter.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Meanings List -->
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200 text-sm space-y-2">
+                        <p><strong>A.</strong> able to be maintained at a certain rate or level</p>
+                        <p><strong>B.</strong> available as another possibility or choice</p>
+                        <p><strong>C.</strong> protect from harm</p>
+                        <p><strong>D.</strong> characteristic</p>
+                        <p><strong>E.</strong> an association of two or more people</p>
+                        <p><strong>F.</strong> required or essential</p>
+                        <p><strong>G.</strong> continue</p>
+                        <p><strong>H.</strong> damaging</p>
+                        <p><strong>I.</strong> state of a country/region in terms of production/consumption</p>
+                        <p><strong>J.</strong> to work to get the money needed to live</p>
+                    </div>
+
+                    <!-- Questions -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="w-32">1. necessary</span>
+                            <div class="flex flex-col items-end">
+                                <select name="q1" data-answer="F" class="border rounded p-1 w-20">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                </select>
+                                <div id="feedback-q1"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="w-32">2. preserve</span>
+                            <div class="flex flex-col items-end">
+                                <select name="q2" data-answer="C" class="border rounded p-1 w-20">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                </select>
+                                <div id="feedback-q2"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="w-32">3. maintain</span>
+                            <div class="flex flex-col items-end">
+                                <select name="q3" data-answer="G" class="border rounded p-1 w-20">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                </select>
+                                <div id="feedback-q3"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="w-32">4. harmful</span>
+                            <div class="flex flex-col items-end">
+                                <select name="q4" data-answer="H" class="border rounded p-1 w-20">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                </select>
+                                <div id="feedback-q4"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="w-32">5. economy</span>
+                            <div class="flex flex-col items-end">
+                                <select name="q5" data-answer="I" class="border rounded p-1 w-20">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                </select>
+                                <div id="feedback-q5"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="w-32">6. earn a living</span>
+                            <div class="flex flex-col items-end">
+                                <select name="q6" data-answer="J" class="border rounded p-1 w-20">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                </select>
+                                <div id="feedback-q6"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="w-32">7. sustainable</span>
+                            <div class="flex flex-col items-end">
+                                <select name="q7" data-answer="A" class="border rounded p-1 w-20">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                </select>
+                                <div id="feedback-q7"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="w-32">8. alternative</span>
+                            <div class="flex flex-col items-end">
+                                <select name="q8" data-answer="B" class="border rounded p-1 w-20">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                </select>
+                                <div id="feedback-q8"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="w-32">9. distinctive</span>
+                            <div class="flex flex-col items-end">
+                                <select name="q9" data-answer="D" class="border rounded p-1 w-20">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                </select>
+                                <div id="feedback-q9"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="w-32">10. partnership</span>
+                            <div class="flex flex-col items-end">
+                                <select name="q10" data-answer="E" class="border rounded p-1 w-20">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                </select>
+                                <div id="feedback-q10"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section II: Sentence Completion -->
+            <section>
+                <h3 class="bg-emerald-100 p-2 font-bold text-emerald-800 border-l-4 border-emerald-800 mb-4">II. Sentence Completion</h3>
+                <p class="text-sm text-gray-600 mb-4 italic">Complete each sentence by supplying the appropriate vocabulary. (Change form if needed)</p>
+                
+                <div class="flex flex-wrap justify-center gap-2 mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded text-xs font-bold text-yellow-900 uppercase">
+                    <span>economy</span><span>distinctive</span><span>partnerships</span><span>preserve</span><span>harmful</span><span>alternative</span><span>earn a living</span><span>necessary</span><span>sustainable</span><span>maintain</span>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex flex-col">
+                        <p>11. Each citizen who has an income contributes to his or her country's <input type="text" name="q11" data-answer="economy" class="border-b-2 border-emerald-300 outline-none w-40 px-2 focus:border-emerald-600 text-center"></p>
+                        <div id="feedback-q11"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <p>12. To live peacefully, it is <input type="text" name="q12" data-answer="necessary" class="border-b-2 border-emerald-300 outline-none w-40 px-2 focus:border-emerald-600 text-center"> that people should be sensitive towards others.</p>
+                        <div id="feedback-q12"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <p>13. The government takes care of its people by making sure that they are provided with <input type="text" name="q13" data-answer="sustainable" class="border-b-2 border-emerald-300 outline-none w-40 px-2 focus:border-emerald-600 text-center"> farm products.</p>
+                        <div id="feedback-q13"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <p>14. Nearby industries register their interest in <input type="text" name="q14" data-answer="partnerships" class="border-b-2 border-emerald-300 outline-none w-40 px-2 focus:border-emerald-600 text-center"> with colleges and universities.</p>
+                        <div id="feedback-q14"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <p>15. There are diseases associated with smoking. Hence, smoking is <input type="text" name="q15" data-answer="harmful" class="border-b-2 border-emerald-300 outline-none w-40 px-2 focus:border-emerald-600 text-center"> to one's health.</p>
+                        <div id="feedback-q15"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <p>16. Oman Across Ages Museum is admired because of its <input type="text" name="q16" data-answer="distinctive" class="border-b-2 border-emerald-300 outline-none w-40 px-2 focus:border-emerald-600 text-center"> architectural design.</p>
+                        <div id="feedback-q16"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <p>17. The people in our neighboring village have <input type="text" name="q17" data-answer="preserved" class="border-b-2 border-emerald-300 outline-none w-40 px-2 focus:border-emerald-600 text-center"> their traditions by holding big celebrations.</p>
+                        <div id="feedback-q17"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <p>18. Due to heavy traffic on the main road, our bus driver found a/an <input type="text" name="q18" data-answer="alternative" class="border-b-2 border-emerald-300 outline-none w-40 px-2 focus:border-emerald-600 text-center"> route.</p>
+                        <div id="feedback-q18"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <p>19. To help the town's economy, young citizens work as tourist guides. It is their way of <input type="text" name="q19" data-answer="earning a living" class="border-b-2 border-emerald-300 outline-none w-40 px-2 focus:border-emerald-600 text-center">.</p>
+                        <div id="feedback-q19"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <p>20. Their children are trained to <input type="text" name="q20" data-answer="maintain" class="border-b-2 border-emerald-300 outline-none w-40 px-2 focus:border-emerald-600 text-center"> their homes.</p>
+                        <div id="feedback-q20"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submission -->
+            <div class="pt-8 border-t flex flex-col items-center space-y-4">
+                <div id="validationMsg" class="hidden text-red-600 font-bold bg-red-50 p-3 rounded-lg border border-red-200">
+                    Please answer all 20 questions before submitting.
+                </div>
+                <button type="button" id="submitBtn" class="bg-emerald-800 hover:bg-emerald-900 text-white px-10 py-3 rounded-full font-bold transition-all shadow-lg active:scale-95">
+                    Submit Vocab Test
+                </button>
+                <div id="finalScoreBox" class="hidden text-center p-6 bg-emerald-50 border-2 border-emerald-800 rounded-xl w-full max-w-md">
+                    <h4 class="text-2xl font-bold text-emerald-800 mb-2">Final Results</h4>
+                    <div id="finalScoreText" class="text-4xl font-extrabold text-emerald-900 mb-2">0/20</div>
+                    <div id="finalGrade" class="text-lg font-medium text-emerald-700">Percentage: 0%</div>
+                </div>
+            </div>
+
+        </form>
+
+        <footer class="bg-gray-100 p-4 text-center text-xs text-gray-500">
+            UTAS-Ibra_PSC_GFP/GE 3_STM Reading Vocab Section
+        </footer>
+    </div>
+
+    <script>
+        const vocabForm = document.getElementById('vocabForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const finalScoreBox = document.getElementById('finalScoreBox');
+        const finalScoreText = document.getElementById('finalScoreText');
+        const finalGrade = document.getElementById('finalGrade');
+        const validationMsg = document.getElementById('validationMsg');
+
+        submitBtn.addEventListener('click', () => {
+            const inputs = vocabForm.querySelectorAll('input[name^="q"], select[name^="q"]');
+            let unanswered = [];
+            
+            inputs.forEach(input => {
+                input.classList.remove('missing-input');
+                if (!input.value.trim()) {
+                    unanswered.push(input);
+                    input.classList.add('missing-input');
+                }
+            });
+
+            if (unanswered.length > 0) {
+                validationMsg.innerText = `Please answer all questions before submitting. (${unanswered.length} questions remaining)`;
+                validationMsg.classList.remove('hidden');
+                unanswered[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            validationMsg.classList.add('hidden');
+            let score = 0;
+            const totalQuestions = 20;
+
+            inputs.forEach(input => {
+                const name = input.name;
+                const userAnswer = input.value.trim().toLowerCase();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+                const feedbackDiv = document.getElementById(`feedback-${name}`);
+                
+                feedbackDiv.innerHTML = '';
+                
+                const isCorrect = userAnswer === correctAnswer;
+                if (isCorrect) score++;
+
+                const mark = document.createElement('span');
+                mark.className = isCorrect ? 'correct-mark' : 'incorrect-mark';
+                mark.innerText = isCorrect ? ' ✔' : ' ✘';
+                
+                if (input.tagName === 'SELECT') {
+                    input.parentElement.appendChild(mark);
+                } else {
+                    input.parentElement.parentElement.appendChild(mark);
+                }
+
+                if (!isCorrect) {
+                    const correction = document.createElement('span');
+                    correction.className = 'feedback';
+                    correction.innerText = `Correct answer: ${input.dataset.answer}`;
+                    feedbackDiv.appendChild(correction);
+                }
+
+                input.disabled = true;
+            });
+
+            const percentage = Math.round((score / totalQuestions) * 100);
+            scoreDisplay.innerText = `Score: ${score}/${totalQuestions}`;
+            finalScoreText.innerText = `${score} / ${totalQuestions}`;
+            finalGrade.innerText = `Percentage: ${percentage}%`;
+            finalScoreBox.classList.remove('hidden');
+            submitBtn.classList.add('hidden');
+            
+            document.getElementById('studentName').disabled = true;
+            document.getElementById('studentGroup').disabled = true;
+
+            finalScoreBox.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
